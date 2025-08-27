@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scientific Calculator</title>
+  <style>
+    /* ===== Global Styles ===== */
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    /* ===== Calculator Box ===== */
+    .calculator {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      width: 380px;
+      padding: 20px;
+    }
+
+    /* ===== Display ===== */
+    .display {
+      background: #222;
+      color: #0f0;
+      font-size: 2rem;
+      text-align: right;
+      padding: 15px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+    }
+
+    /* ===== Buttons Grid ===== */
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .buttons button {
+      padding: 14px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #f1f1f1;
+      transition: all 0.3s ease;
+      font-weight: bold;
+    }
+
+    .buttons button:hover {
+      background: #ddd;
+      transform: scale(1.05);
+    }
+
+    /* Special Buttons */
+    .buttons .operator {
+      background: #4e73df;
+      color: #fff;
+    }
+
+    .buttons .operator:hover {
+      background: #2e59d9;
+    }
+
+    .buttons .equal {
+      background: #1cc88a;
+      color: #fff;
+      grid-column: span 2;
+    }
+
+    .buttons .equal:hover {
+      background: #17a673;
+    }
+
+    .buttons .clear {
+      background: #e74a3b;
+      color: #fff;
+    }
+
+    .buttons .clear:hover {
+      background: #c0392b;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div class="display" id="display">0</div>
+    <div class="buttons">
+      <!-- Row 1 -->
+      <button class="clear" onclick="clearDisplay()">C</button>
+      <button onclick="deleteChar()">⌫</button>
+      <button onclick="append('Math.PI')">π</button>
+      <button onclick="append('Math.E')">e</button>
+      <button class="operator" onclick="append('/')">÷</button>
+
+      <!-- Row 2 -->
+      <button onclick="append('Math.sin(')">sin</button>
+      <button onclick="append('Math.cos(')">cos</button>
+      <button onclick="append('Math.tan(')">tan</button>
+      <button onclick="append('Math.sqrt(')">√</button>
+      <button class="operator" onclick="append('*')">×</button>
+
+      <!-- Row 3 -->
+      <button onclick="append('Math.log(')">log</button>
+      <button onclick="append('Math.pow(')">xʸ</button>
+      <button onclick="append('Math.pow(')">x²</button>
+      <button onclick="append('(')">(</button>
+      <button class="operator" onclick="append('-')">−</button>
+
+      <!-- Row 4 -->
+      <button onclick="append('7')">7</button>
+      <button onclick="append('8')">8</button>
+      <button onclick="append('9')">9</button>
+      <button onclick="append(')')">)</button>
+      <button class="operator" onclick="append('+')">+</button>
+
+      <!-- Row 5 -->
+      <button onclick="append('4')">4</button>
+      <button onclick="append('5')">5</button>
+      <button onclick="append('6')">6</button>
+      <button onclick="append('%')">%</button>
+      <button onclick="append('.')">.</button>
+
+      <!-- Row 6 -->
+      <button onclick="append('1')">1</button>
+      <button onclick="append('2')">2</button>
+      <button onclick="append('3')">3</button>
+      <button class="equal" onclick="calculate()">=</button>
+
+      <!-- Row 7 -->
+      <button style="grid-column: span 5;" onclick="append('0')">0</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById("display");
+
+    function append(value) {
+      if (display.innerText === "0") {
+        display.innerText = value;
+      } else {
+        display.innerText += value;
+      }
+    }
+
+    function clearDisplay() {
+      display.innerText = "0";
+    }
+
+    function deleteChar() {
+      display.innerText = display.innerText.slice(0, -1) || "0";
+    }
+
+    function calculate() {
+      try {
+        display.innerText = eval(display.innerText);
+      } catch {
+        display.innerText = "Error";
+      }
+    }
+  </script>
+</body>
+</html>
